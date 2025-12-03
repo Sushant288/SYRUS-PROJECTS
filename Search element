@@ -1,0 +1,65 @@
+#include <iostream>
+#include <vector>
+#include <algorithm>
+using namespace std;
+
+int linearSearch(const vector<int>& arr, int target) {
+    for (int i = 0; i < (int)arr.size(); i++) {
+        if (arr[i] == target) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+int binarySearch(const vector<int>& arr, int target) {
+    int low = 0;
+    int high = (int)arr.size() - 1;
+    while (low <= high) {
+        int mid = low + (high - low) / 2;
+        if (arr[mid] == target) {
+            return mid;
+        } else if (arr[mid] < target) {
+            low = mid + 1;
+        } else {
+            high = mid - 1;
+        }
+    }
+    return -1;
+}
+
+int main() {
+    int n;
+    cout << "Enter number of elements: ";
+    cin >> n;
+    vector<int> arr(n);
+    cout << "Enter " << n << " elements (space separated):\n";
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int target;
+    cout << "Enter target to search: ";
+    cin >> target;
+
+    // Linear search
+    int idx = linearSearch(arr, target);
+    if (idx != -1) {
+        cout << "Linear Search: Found at index " << idx << "\n";
+    } else {
+        cout << "Linear Search: Not found\n";
+    }
+
+    // Sort array for binary search
+    sort(arr.begin(), arr.end());
+
+    // Binary search
+    idx = binarySearch(arr, target);
+    if (idx != -1) {
+        cout << "Binary Search: Found at index " << idx << " (in sorted array)\n";
+    } else {
+        cout << "Binary Search: Not found\n";
+    }
+
+    return 0;
+}
