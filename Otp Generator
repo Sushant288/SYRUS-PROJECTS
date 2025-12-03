@@ -1,0 +1,37 @@
+// otp_generator.cpp
+#include <iostream>
+#include <random>
+#include <string>
+
+// Function to generate a numeric OTP of given length
+std::string generateNumericOTP(int length) {
+    std::random_device rd;               // obtain a random number 
+    std::mt19937 gen(rd());              // seed the generator
+    std::uniform_int_distribution<> dist(0, 9);  // define the range: digits 0–9
+
+    std::string otp;
+    otp.reserve(length);
+
+    for (int i = 0; i < length; i++) {
+        int digit = dist(gen);
+        otp.push_back(char('0' + digit));
+    }
+
+    return otp;
+}
+
+int main() {
+    int len;
+    std::cout << "Enter OTP length: ";
+    std::cin >> len;
+
+    if (len <= 0) {
+        std::cout << "Invalid length\n";
+        return 1;
+    }
+
+    std::string otp = generateNumericOTP(len);
+    std::cout << "Generated OTP: " << otp << "\n";
+
+    return 0;
+}
